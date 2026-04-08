@@ -57,7 +57,6 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 		Stream:              true,
 	}
 	stream, errCh, err := s.AI.RunStream("@cf/meta/llama-3.1-8b-instruct-fp8", geminiRequest)
-	println("Stream created, waiting for data...")
 	if err != nil {
 		http.Error(w, "AI processing error: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -84,7 +83,7 @@ ReadLoop:
 }
 
 func main() {
-	ai, err := ai.New("AI")
+	ai, err := ai.NewAI("AI")
 	if err != nil {
 		panic(err)
 	}
